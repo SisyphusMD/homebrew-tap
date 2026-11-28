@@ -19,6 +19,13 @@ class DreameValetudoRc < Formula
   sha256 "fe89f16c0353f19bf5810a0090a0482ec88b4b833fb2001bf52e3350f2411f47"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://forgejo.bryantserver.com/SisyphusMD/dreame-valetudo/releases/download/v0.3.0-rc.54"
+    sha256 cellar: :any, arm64_sequoia: "248a8882e83ead59c4e102e8100d42843e6e6e570ebc65e97c62b2678b6ad397"
+    sha256 cellar: :any, x86_64_linux:  "d88ef6435cef993fefd63ca09b29adebe4ae5ff02c2c11a6400d72a0307398f9"
+    sha256 cellar: :any, arm64_linux:   "7fcffc847f4ddeccd414b0c091e33567881e1886d97b87c60346fb1b1e716a9c"
+  end
+
 
   # Installs the same `dreame-valetudo` command as the stable formula, so the two can't coexist.
   conflicts_with "dreame-valetudo", because: "both install the dreame-valetudo command"
