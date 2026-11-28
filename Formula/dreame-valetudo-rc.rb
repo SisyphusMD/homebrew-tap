@@ -15,16 +15,9 @@ class DreameValetudoRc < Formula
 
   desc "Root supported Dreame robot vacuums and install Valetudo (release candidate)"
   homepage "https://forgejo.bryantserver.com/SisyphusMD/dreame-valetudo"
-  url "https://files.pythonhosted.org/packages/source/d/dreame-valetudo/dreame_valetudo-0.3.0rc53.tar.gz"
-  sha256 "dce5844603b6833472dfbeb7955e3fb76332fc5d7f8059666663077af2be718f"
+  url "https://files.pythonhosted.org/packages/source/d/dreame-valetudo/dreame_valetudo-0.3.0rc54.tar.gz"
+  sha256 "fe89f16c0353f19bf5810a0090a0482ec88b4b833fb2001bf52e3350f2411f47"
   license "GPL-3.0-or-later"
-
-  bottle do
-    root_url "https://forgejo.bryantserver.com/SisyphusMD/dreame-valetudo/releases/download/v0.3.0-rc.53"
-    sha256 cellar: :any, arm64_sequoia: "86d76042dffc99c432c161f245e180be0c91f79a88c057ddcd5aa03c7de66775"
-    sha256 cellar: :any, x86_64_linux:  "2ac779b17e68f254935eebed2e54df161d6594a6e71300f8a574d38726a7fd29"
-    sha256 cellar: :any, arm64_linux:   "d0211b2bf84cbffbdd30855d228b1f04428d832ee9a3934a10e1b93cfc59f621"
-  end
 
 
   # Installs the same `dreame-valetudo` command as the stable formula, so the two can't coexist.
