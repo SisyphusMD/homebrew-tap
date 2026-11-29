@@ -1047,5 +1047,128 @@
   "state": "closed",
   "title": "Update dreame-valetudo bottles for v0.3.0-rc.53",
   "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Refs #6.\n\nSource: https://forgejo.bryantserver.com/SisyphusMD/dreame-valetudo/releases/tag/v0.3.0-rc.54\nPhase: formula.\n\nNo tests: Published package metadata and formula syntax are checked in this pull request.",
+  "closed_at": "2026-11-28T15:35:35-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `b8c4626281`: Clean formula version bump from rc.53 to rc.54 following the two-phase generated-release workflow: URL and sha256 updated, stale bottles removed (they arrive in a separate bottle PR per CONTRIBUTING.md). No issues found.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-11-28T15:34:58-08:00",
+    "id": 54578,
+    "updated_at": "2026-11-28T15:34:58-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-11-28T15:04:48-08:00",
+  "head": "tap/dreame-valetudo/v0.3.0-rc.54/formula",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "1116bf9ad1da5f11fa00b455e88d8bb47b400a30",
+  "merged": true,
+  "milestone": null,
+  "number": 42,
+  "reviews": [],
+  "state": "closed",
+  "title": "Update dreame-valetudo formula for v0.3.0-rc.54",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Refs #6.\n\nSource: https://forgejo.bryantserver.com/SisyphusMD/dreame-valetudo/releases/tag/v0.3.0-rc.54\nPhase: bottles.\n\nNo tests: Published package metadata and formula syntax are checked in this pull request.",
+  "closed_at": "2026-11-28T16:03:10-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `36823e1590`: Straightforward generated bottle-declaration update for dreame-valetudo-rc v0.3.0-rc.54. The diff is minimal, correctly scoped, references the standing release issue, and follows the project's conventions for generated formula changes.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-11-28T15:53:49-08:00",
+    "id": 54658,
+    "updated_at": "2026-11-28T15:53:49-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-11-28T15:48:50-08:00",
+  "head": "tap/dreame-valetudo/v0.3.0-rc.54/bottles",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "511522babec9421f30b4828c55d40eb42e4a5143",
+  "merged": true,
+  "milestone": null,
+  "number": 43,
+  "reviews": [],
+  "state": "closed",
+  "title": "Update dreame-valetudo bottles for v0.3.0-rc.54",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "Part of bryantserver/k8s#2956: only short, light jobs go to the light runner pool (Cody, 2026-11-28: \"only light jobs should go to light runners\").\n\nMove this repo's two short checks to `runs-on: ${{ vars.LIGHT_RUNNER || 'ubuntu-latest' }}`: Formula syntax (14 s average, 33 s max) and Formula provenance (2 s average, 7 s max). Neither uses Docker, services or a container.\n",
+  "closed_at": "2026-11-28T20:28:31-08:00",
+  "comments": [],
+  "created_at": "2026-11-28T19:18:53-08:00",
+  "kind": "issue",
+  "labels": [],
+  "milestone": null,
+  "number": 44,
+  "state": "closed",
+  "title": "Move the short formula checks to the light runner pool",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #44\n\nPart of bryantserver/k8s#2956: only short, light jobs go to the light runner pool (Cody: \"only light jobs should go to light runners\").\n\nMoved to `runs-on: ${{ vars.LIGHT_RUNNER || 'ubuntu-latest' }}`, no Docker, services or container:\n- tests.yml Formula syntax (14 s average, 33 s max; apt installs Ruby, a small package)\n- tap-release.yml Formula provenance (2 s average, 7 s max)\n",
+  "closed_at": "2026-11-28T20:28:31-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `1f3a03f044`: Clean two-line change moving the Formula syntax and Formula provenance jobs to the light runner pool with a safe fallback, exactly as specified in issue #44. No correctness, security, or rule violations found.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-11-28T19:26:23-08:00",
+    "id": 55849,
+    "updated_at": "2026-11-28T20:25:51-08:00",
+    "user": "forgejo-actions"
+   },
+   {
+    "body": "Status 2026-11-28 ~20:10 PT (session closed by Cody's request): CI was broken repo-wide by project-rules #171 until #175 merged (main now a65370f3). Left: update this branch onto its base so CI reruns against fixed main, confirm the moved jobs ran on a light runner and every required check is green, then merge via /forgejo-merge and prune the branch/worktree. Order per bryantserver/k8s#2956: project-rules #173 first, then archiver, homebrew-tap, whiskerless, dreame-valetudo, cody/agents (dispatch Cross-repo tests once after merge and confirm it ran on light), k8s last (message the Casa merge-order session first).",
+    "created_at": "2026-11-28T20:02:27-08:00",
+    "id": 56126,
+    "updated_at": "2026-11-28T20:02:27-08:00",
+    "user": "cody"
+   },
+   {
+    "body": "Status: every check is green except AI review, which errors on the SisyphusMD owner exemption (project-rules#178 is unreadable here: the org has no ISSUE_READ_TOKEN secret; another session owns that fix). Left: once that is fixed, re-trigger AI review (close and reopen), confirm the moved jobs ran on a light runner, merge via /forgejo-merge, prune the branch and worktree.\n",
+    "created_at": "2026-11-28T20:22:14-08:00",
+    "id": 56272,
+    "updated_at": "2026-11-28T20:22:14-08:00",
+    "user": "cody"
+   },
+   {
+    "body": "The owner exemption is reverted; re-running the AI review on this head.\n",
+    "created_at": "2026-11-28T20:24:48-08:00",
+    "id": 56305,
+    "updated_at": "2026-11-28T20:24:48-08:00",
+    "user": "cody"
+   },
+   {
+    "body": "Merged (main 4c913e4). Formula syntax ran on light-small-1-1; Formula provenance runs main copy under pull_request_target so it moves with this merge.\n",
+    "created_at": "2026-11-28T20:28:53-08:00",
+    "id": 56313,
+    "updated_at": "2026-11-28T20:28:53-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-11-28T19:19:39-08:00",
+  "head": "refs/pull/45/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "4c913e486a56d3b2d94ab07944534617428cdba1",
+  "merged": true,
+  "milestone": null,
+  "number": 45,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci(checks): run the short formula checks on the light runner pool (only light jobs belong there, #44)",
+  "user": "cody"
  }
 ]

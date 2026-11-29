@@ -45,3 +45,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 39 | pull | closed | [chore(ci): call the shared issue-archive workflow](items/0039-chore-ci-call-the-shared-issue-archive-workflow.md) |
 | 40 | pull | closed | [Update dreame-valetudo formula for v0.3.0-rc.53](items/0040-update-dreame-valetudo-formula-for-v0-3-0-rc-53.md) |
 | 41 | pull | closed | [Update dreame-valetudo bottles for v0.3.0-rc.53](items/0041-update-dreame-valetudo-bottles-for-v0-3-0-rc-53.md) |
+| 42 | pull | closed | [Update dreame-valetudo formula for v0.3.0-rc.54](items/0042-update-dreame-valetudo-formula-for-v0-3-0-rc-54.md) |
+| 43 | pull | closed | [Update dreame-valetudo bottles for v0.3.0-rc.54](items/0043-update-dreame-valetudo-bottles-for-v0-3-0-rc-54.md) |
+| 44 | issue | closed | [Move the short formula checks to the light runner pool](items/0044-move-the-short-formula-checks-to-the-light-runner-pool.md) |
+| 45 | pull | closed | [ci(checks): run the short formula checks on the light runner pool (only light jobs belong there, #44)](items/0045-ci-checks-run-the-short-formula-checks-on-the-light-runner-p.md) |
