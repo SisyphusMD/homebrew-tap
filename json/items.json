@@ -1170,5 +1170,63 @@
   "state": "closed",
   "title": "ci(checks): run the short formula checks on the light runner pool (only light jobs belong there, #44)",
   "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "Anna Bryant's Macs need the Configurador FNMT and AutoFirma (bryantserver/macos#367). Add `configurador-fnmt` (publisher URL and pinned SHA-256; not mirrored because the package license restricts transfer to third parties) and `autofirma-installer` (stages the vendor installer only, since its package shows a Keychain dialog and the upstream cask bundles Keychain-removing uninstall steps). Parse casks in the Tests workflow and add tests for both.",
+  "closed_at": "2026-12-02T15:24:39-08:00",
+  "comments": [
+   {
+    "body": "Moved to a private tap; superseded.",
+    "created_at": "2026-12-02T15:24:38-08:00",
+    "id": 65201,
+    "updated_at": "2026-12-02T15:24:38-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-12-02T14:25:13-08:00",
+  "kind": "issue",
+  "labels": [
+   "type:feature"
+  ],
+  "milestone": null,
+  "number": 46,
+  "state": "closed",
+  "title": "Add Configurador FNMT 5.1.3 and AutoFirma installer casks",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Adds two casks for Anna's Macs (bryantserver/macos#367):\n\n- `configurador-fnmt` 5.1.3: FNMT's own URL with a pinned SHA-256. Not mirrored: the package license (CESION clause) restricts transfer to third parties.\n- `autofirma-installer` 1.9.2: stages the vendor zip only (`installer manual:`), because the package opens a Keychain dialog and the upstream cask's uninstall removes Keychain certificates.\n\nThe Tests workflow now also parses `Casks/*.rb`; new tests pin the cask shape.\n\nChecked directly: all three downloads return 200 with the pinned digests, the AutoFirma zips contain the named pkg at top level, and the FNMT package receipt id really is spelled `certrerquest` (commented in the cask).\n\nNo tests: the casks themselves are not installable in CI (no macOS runner); structure is covered by tests/test_signing_casks.py.\n\nCloses #46\n",
+  "closed_at": "2026-12-02T15:24:38-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `86cd9fb7ee`: Clean PR adding two signing casks with pinned digests, structural tests, and a workflow update to parse Casks/. No blocking issues found.\n\n### Open\n\n- **F1** (suggestion, `Casks/autofirma-installer.rb:10`) Missing `verified:` directive on AutoFirma URL: The FNMT cask pins its download domain with `verified: \"descargas.cert.fnmt.es\"`, but the AutoFirma cask omits `verified:`. Homebrew's default check (URL domain ⊆ homepage domain) passes here because both are `firmaelectronica.gob.es`, so this is not a correctness bug, but adding `verified: \"firmaelectronica.gob.es\"` makes the intent explicit and matches the pattern used in the sibling cask.\n\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W3siaWQiOiAiRjEiLCAiZmlsZSI6ICJDYXNrcy9hdXRvZmlybWEtaW5zdGFsbGVyLnJiIiwgImxpbmUiOiAxMCwgInNldmVyaXR5IjogInN1Z2dlc3Rpb24iLCAic3RhdHVzIjogIm9wZW4iLCAidGl0bGUiOiAiTWlzc2luZyBgdmVyaWZpZWQ6YCBkaXJlY3RpdmUgb24gQXV0b0Zpcm1hIFVSTCIsICJkZXRhaWwiOiAiVGhlIEZOTVQgY2FzayBwaW5zIGl0cyBkb3dubG9hZCBkb21haW4gd2l0aCBgdmVyaWZpZWQ6IFwiZGVzY2FyZ2FzLmNlcnQuZm5tdC5lc1wiYCwgYnV0IHRoZSBBdXRvRmlybWEgY2FzayBvbWl0cyBgdmVyaWZpZWQ6YC4gSG9tZWJyZXcncyBkZWZhdWx0IGNoZWNrIChVUkwgZG9tYWluIFx1MjI4NiBob21lcGFnZSBkb21haW4pIHBhc3NlcyBoZXJlIGJlY2F1c2UgYm90aCBhcmUgYGZpcm1hZWxlY3Ryb25pY2EuZ29iLmVzYCwgc28gdGhpcyBpcyBub3QgYSBjb3JyZWN0bmVzcyBidWcsIGJ1dCBhZGRpbmcgYHZlcmlmaWVkOiBcImZpcm1hZWxlY3Ryb25pY2EuZ29iLmVzXCJgIG1ha2VzIHRoZSBpbnRlbnQgZXhwbGljaXQgYW5kIG1hdGNoZXMgdGhlIHBhdHRlcm4gdXNlZCBpbiB0aGUgc2libGluZyBjYXNrLiIsICJyZXNwb25zZSI6ICIifV0= -->",
+    "created_at": "2026-12-02T14:31:54-08:00",
+    "id": 65058,
+    "updated_at": "2026-12-02T14:31:54-08:00",
+    "user": "forgejo-actions"
+   },
+   {
+    "body": "Moved to a private tap; superseded.",
+    "created_at": "2026-12-02T15:24:38-08:00",
+    "id": 65200,
+    "updated_at": "2026-12-02T15:24:38-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-12-02T14:31:09-08:00",
+  "head": "refs/pull/47/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": null,
+  "merged": false,
+  "milestone": null,
+  "number": 47,
+  "reviews": [],
+  "state": "closed",
+  "title": "feat(casks): add Configurador FNMT and AutoFirma installer casks",
+  "user": "cody"
  }
 ]

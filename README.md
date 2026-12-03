@@ -49,3 +49,5 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 43 | pull | closed | [Update dreame-valetudo bottles for v0.3.0-rc.54](items/0043-update-dreame-valetudo-bottles-for-v0-3-0-rc-54.md) |
 | 44 | issue | closed | [Move the short formula checks to the light runner pool](items/0044-move-the-short-formula-checks-to-the-light-runner-pool.md) |
 | 45 | pull | closed | [ci(checks): run the short formula checks on the light runner pool (only light jobs belong there, #44)](items/0045-ci-checks-run-the-short-formula-checks-on-the-light-runner-p.md) |
+| 46 | issue | closed | [Add Configurador FNMT 5.1.3 and AutoFirma installer casks](items/0046-add-configurador-fnmt-5-1-3-and-autofirma-installer-casks.md) |
+| 47 | pull | closed | [feat(casks): add Configurador FNMT and AutoFirma installer casks](items/0047-feat-casks-add-configurador-fnmt-and-autofirma-installer-cas.md) |
