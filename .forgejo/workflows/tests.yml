@@ -3,8 +3,14 @@ name: Tests
 on:
   pull_request:
     branches: [main]
+  # The merge queue tests each PR merged onto main on gitea-mq/<n> and requires this job there
+  # under the push event. The main entry verifies the tree after a merge.
   push:
-    branches: [main]
+    branches: [main, 'gitea-mq/**']
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

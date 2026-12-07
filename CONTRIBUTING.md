@@ -48,6 +48,12 @@ The publisher waits for the exact formula files on Forgejo before continuing.
 `Tests / Formula syntax (pull_request)`. Generated release PRs also require
 `Tap release / Formula provenance (pull_request_target)`.
 
+`Tests / Formula syntax` also runs on pushes to `gitea-mq/**`, where the merge queue requires it
+under the `(push)` event. The queue drops the `pull_request_target` checks on that merge branch,
+so Formula provenance is enforced on the pull request itself and the merged result is checked
+only by the syntax run. A generated PR whose head is behind main is refreshed by rerunning the
+publisher's submit job, as above. No workflow here merges pull requests.
+
 Each gate needs a passing and a failing run before it is added to branch protection.
 
 ## Break-glass
