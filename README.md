@@ -51,3 +51,8 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 45 | pull | closed | [ci(checks): run the short formula checks on the light runner pool (only light jobs belong there, #44)](items/0045-ci-checks-run-the-short-formula-checks-on-the-light-runner-p.md) |
 | 46 | issue | closed | [Add Configurador FNMT 5.1.3 and AutoFirma installer casks](items/0046-add-configurador-fnmt-5-1-3-and-autofirma-installer-casks.md) |
 | 47 | pull | closed | [feat(casks): add Configurador FNMT and AutoFirma installer casks](items/0047-feat-casks-add-configurador-fnmt-and-autofirma-installer-cas.md) |
+| 48 | issue | closed | [Join the merge queue (step 1: tests on merge branches)](items/0048-join-the-merge-queue-step-1-tests-on-merge-branches.md) |
+| 49 | pull | closed | [ci: join the merge queue (Tests on merge branches)](items/0049-ci-join-the-merge-queue-tests-on-merge-branches.md) |
+| 50 | pull | closed | [ci: queue PR check runs instead of cancelling them](items/0050-ci-queue-pr-check-runs-instead-of-cancelling-them.md) |
+| 51 | issue | closed | [Merge through the merge queue](items/0051-merge-through-the-merge-queue.md) |
+| 52 | pull | closed | [docs: say pull requests merge through the merge queue](items/0052-docs-say-pull-requests-merge-through-the-merge-queue.md) |

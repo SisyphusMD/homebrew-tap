@@ -1228,5 +1228,125 @@
   "state": "closed",
   "title": "feat(casks): add Configurador FNMT and AutoFirma installer casks",
   "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "This repo is joining the merge queue (step 1 of the project-rules adoption order).\n\nPlan:\n- The Tests workflow also runs on pushes to `gitea-mq/**`, with the required job running there rather than skipping, and a concurrency group per ref.\n- Decide how the `Tap release / Formula provenance (pull_request_target)` check is covered, since the queue drops `pull_request_target` contexts on the merge branch.\n- Check whether anything merges PRs here automatically (Renovate or the generated release PRs) and switch it to labelling if so.\n\nProof: the same commit merged onto main, pushed to a `gitea-mq/proof-N` branch, with the required job passing under the push event.",
+  "closed_at": "2026-12-07T11:37:47-08:00",
+  "comments": [],
+  "created_at": "2026-12-07T10:56:21-08:00",
+  "kind": "issue",
+  "labels": [
+   "type:chore"
+  ],
+  "milestone": null,
+  "number": 48,
+  "state": "closed",
+  "title": "Join the merge queue (step 1: tests on merge branches)",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #48\n\nStep 1 of joining the merge queue.\n\n- Tests also runs on pushes to `gitea-mq/**`. The job condition is true for non-PR events, so `Formula syntax` runs there and never skips. Concurrency is per ref; only pull request runs cancel superseded runs.\n- Provenance: `Tap release / Formula provenance (pull_request_target)` is dropped by the queue on the merge branch, so it stays enforced on the PR itself. It verifies a generated PR's head against PyPI and the source release, and its script needs the PR's head ref, base and head SHAs, which a push event does not carry. The merge branch differs from the verified head only where main moved, and an overlapping change to a formula conflicts and fails the queue. Accepted as is; CONTRIBUTING says so.\n- Nothing here merges automatically: no Renovate config, and the generated PRs are opened by the source repos' workflows and merged by hand. No labelling change is needed.\n\nProof: the same commit pushed to `gitea-mq/proof-48` ran `Tests / Formula syntax (push)` and passed; the branch is deleted. No release or publish workflow triggers on push.\n",
+  "closed_at": "2026-12-07T11:37:47-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `2a14a531fb`: Clean, minimal step-1 change to run the Tests workflow on gitea-mq/** push events with per-ref concurrency, plus matching CONTRIBUTING.md documentation. The provenance-check gap is explained and accepted per the issue's plan, and the proof method matches what issue #48 prescribes.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T11:35:22-08:00",
+    "id": 78482,
+    "updated_at": "2026-12-07T11:35:22-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T11:31:49-08:00",
+  "head": "refs/pull/49/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "9040d249259112b87f9f68be10b2afb5de95c42a",
+  "merged": true,
+  "milestone": null,
+  "number": 49,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci: join the merge queue (Tests on merge branches)",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Refs SisyphusMD/project-rules#183\n\nRe-copy of the shared CI caller after SisyphusMD/project-rules#202: `cancel-in-progress: false` keeps PR check runs queued instead of cancelled, because Forgejo kept re-posting a cancelled run's \"Has been cancelled\" failure over the newer green run. Copies match requires it.\n\nNo tests: copies the shared CI caller; the shared gate's Copies match check proves the copy.\n\n\nRe-run after SisyphusMD/project-rules#202 merged.",
+  "closed_at": "2026-12-07T14:18:38-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `c1a03c21df`: Single-line re-copy of the shared CI caller (cancel-in-progress: true → false) to fix the cancelled-run status-overwrite bug from project-rules#183/#202. The diff is minimal, the 'No tests' justification is valid for a shared-workflow re-copy verified by the Copies match gate, and the added comments correctly document the tradeoff (stuck runs must be cancelled by hand). No issues found.\n\nNo findings.\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W10= -->",
+    "created_at": "2026-12-07T13:57:17-08:00",
+    "id": 79265,
+    "updated_at": "2026-12-07T14:11:55-08:00",
+    "user": "forgejo-actions"
+   }
+  ],
+  "created_at": "2026-12-07T13:48:41-08:00",
+  "head": "refs/pull/50/head",
+  "kind": "pull",
+  "labels": [],
+  "merge_commit_sha": "c177529b94fc9cd558e3e11ab59f91e487d17983",
+  "merged": true,
+  "milestone": null,
+  "number": 50,
+  "reviews": [],
+  "state": "closed",
+  "title": "ci: queue PR check runs instead of cancelling them",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "body": "PRs here now merge through the merge queue: required check `gitea-mq`, merged by the queue bot. This issue tracks the one-PR proof (a PR behind `main`, tested on `gitea-mq/<n>`, merged by the bot, `main` then contains its head).",
+  "closed_at": "2026-12-07T15:12:25-08:00",
+  "comments": [],
+  "created_at": "2026-12-07T14:35:24-08:00",
+  "kind": "issue",
+  "labels": [],
+  "milestone": null,
+  "number": 51,
+  "state": "closed",
+  "title": "Merge through the merge queue",
+  "user": "cody"
+ },
+ {
+  "assignees": [],
+  "base": "main",
+  "body": "Closes #51\n\nOne line in `README.md`. Branched one commit behind `main` on purpose: this PR is the proof that the queue tests a behind PR on `gitea-mq/<n>` and merges it.\n\nNo tests: documentation only.",
+  "closed_at": "2026-12-07T15:12:25-08:00",
+  "comments": [
+   {
+    "body": "<!-- ai-review -->\n**AI review** of `ccd94a3c78`: The ci.yml hunk in the diff is a merge-base artifact, not a change this PR introduces: the branch was cut from a commit that already contains the re-copy PR's ci.yml, while the merge base predates it. The author's explanation (specific blob hash, Copies match dependency) is technically sound. The actual change is the new README.md documenting the merge queue, which correctly serves issue #51.\n\n### Withdrawn\n\n- **F1** (blocking, `.forgejo/workflows/ci.yml:18`) Unrelated workflow change in a docs PR (rule 7): The ci.yml hunk is a diff artifact from the merge base predating the re-copy PR, not a change this PR introduces. The branch's ci.yml is byte-identical to main's (blob 634b313); the hunk appears only because the merge base is older. Rule 7 is satisfied.\n  - Reviewer: Withdrawn. Your explanation is technically correct: when the branch is based on a commit that already includes the re-copy PR but the merge base predates it, the diff shows the inherited change even though the PR doesn't introduce it. The net effect against main is the README.md addition only.\n- **F2** (blocking, `.forgejo/workflows/ci.yml:18`) 'No tests: documentation only' does not hold: Since the ci.yml hunk is a diff artifact and not a change this PR makes, the PR is genuinely documentation-only. The 'No tests: documentation only' justification is accurate.\n  - Reviewer: Withdrawn. With the ci.yml hunk confirmed as a merge-base artifact, the PR is docs-only and the justification holds.\n\n\nDisagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.\n<!-- ai-review-state W3siaWQiOiAiRjEiLCAiZmlsZSI6ICIuZm9yZ2Vqby93b3JrZmxvd3MvY2kueW1sIiwgImxpbmUiOiAxOCwgInNldmVyaXR5IjogImJsb2NraW5nIiwgInN0YXR1cyI6ICJ3aXRoZHJhd24iLCAidGl0bGUiOiAiVW5yZWxhdGVkIHdvcmtmbG93IGNoYW5nZSBpbiBhIGRvY3MgUFIgKHJ1bGUgNykiLCAiZGV0YWlsIjogIlRoZSBjaS55bWwgaHVuayBpcyBhIGRpZmYgYXJ0aWZhY3QgZnJvbSB0aGUgbWVyZ2UgYmFzZSBwcmVkYXRpbmcgdGhlIHJlLWNvcHkgUFIsIG5vdCBhIGNoYW5nZSB0aGlzIFBSIGludHJvZHVjZXMuIFRoZSBicmFuY2gncyBjaS55bWwgaXMgYnl0ZS1pZGVudGljYWwgdG8gbWFpbidzIChibG9iIDYzNGIzMTMpOyB0aGUgaHVuayBhcHBlYXJzIG9ubHkgYmVjYXVzZSB0aGUgbWVyZ2UgYmFzZSBpcyBvbGRlci4gUnVsZSA3IGlzIHNhdGlzZmllZC4iLCAicmVzcG9uc2UiOiAiV2l0aGRyYXduLiBZb3VyIGV4cGxhbmF0aW9uIGlzIHRlY2huaWNhbGx5IGNvcnJlY3Q6IHdoZW4gdGhlIGJyYW5jaCBpcyBiYXNlZCBvbiBhIGNvbW1pdCB0aGF0IGFscmVhZHkgaW5jbHVkZXMgdGhlIHJlLWNvcHkgUFIgYnV0IHRoZSBtZXJnZSBiYXNlIHByZWRhdGVzIGl0LCB0aGUgZGlmZiBzaG93cyB0aGUgaW5oZXJpdGVkIGNoYW5nZSBldmVuIHRob3VnaCB0aGUgUFIgZG9lc24ndCBpbnRyb2R1Y2UgaXQuIFRoZSBuZXQgZWZmZWN0IGFnYWluc3QgbWFpbiBpcyB0aGUgUkVBRE1FLm1kIGFkZGl0aW9uIG9ubHkuIn0sIHsiaWQiOiAiRjIiLCAiZmlsZSI6ICIuZm9yZ2Vqby93b3JrZmxvd3MvY2kueW1sIiwgImxpbmUiOiAxOCwgInNldmVyaXR5IjogImJsb2NraW5nIiwgInN0YXR1cyI6ICJ3aXRoZHJhd24iLCAidGl0bGUiOiAiJ05vIHRlc3RzOiBkb2N1bWVudGF0aW9uIG9ubHknIGRvZXMgbm90IGhvbGQiLCAiZGV0YWlsIjogIlNpbmNlIHRoZSBjaS55bWwgaHVuayBpcyBhIGRpZmYgYXJ0aWZhY3QgYW5kIG5vdCBhIGNoYW5nZSB0aGlzIFBSIG1ha2VzLCB0aGUgUFIgaXMgZ2VudWluZWx5IGRvY3VtZW50YXRpb24tb25seS4gVGhlICdObyB0ZXN0czogZG9jdW1lbnRhdGlvbiBvbmx5JyBqdXN0aWZpY2F0aW9uIGlzIGFjY3VyYXRlLiIsICJyZXNwb25zZSI6ICJXaXRoZHJhd24uIFdpdGggdGhlIGNpLnltbCBodW5rIGNvbmZpcm1lZCBhcyBhIG1lcmdlLWJhc2UgYXJ0aWZhY3QsIHRoZSBQUiBpcyBkb2NzLW9ubHkgYW5kIHRoZSBqdXN0aWZpY2F0aW9uIGhvbGRzLiJ9XQ== -->",
+    "created_at": "2026-12-07T14:41:09-08:00",
+    "id": 79556,
+    "updated_at": "2026-12-07T15:11:25-08:00",
+    "user": "forgejo-actions"
+   },
+   {
+    "body": "The `ci.yml` hunk is not a change this PR makes. It is byte-identical to `main`'s `.forgejo/workflows/ci.yml` (blob 634b313, merged in the earlier re-copy PR) and appears only because this branch was cut one commit behind `main` on purpose: the PR is the merge-queue proof that a behind PR is tested on `gitea-mq/<n>` and merged. Against `main` (c177529b94) the net diff is the one documentation line, so rule 7 holds and \"No tests: documentation only\" is accurate. Without the copied file, the PR head would fail Copies match.",
+    "created_at": "2026-12-07T15:04:10-08:00",
+    "id": 79650,
+    "updated_at": "2026-12-07T15:04:10-08:00",
+    "user": "cody"
+   }
+  ],
+  "created_at": "2026-12-07T14:35:29-08:00",
+  "head": "refs/pull/52/head",
+  "kind": "pull",
+  "labels": [
+   "merge-queue"
+  ],
+  "merge_commit_sha": "4427f390477d65a70f61577da3f6a9022e466ddd",
+  "merged": true,
+  "milestone": null,
+  "number": 52,
+  "reviews": [],
+  "state": "closed",
+  "title": "docs: say pull requests merge through the merge queue",
+  "user": "cody"
  }
 ]
